@@ -3,7 +3,7 @@
   "WorkspaceRootPath": "E:\\First projects\\Desktop\\HashKit\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|e:\\first projects\\desktop\\hashkit\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|E:\\First projects\\Desktop\\HashKit\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
@@ -18,7 +18,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
@@ -28,15 +28,10 @@
               "RelativeDocumentMoniker": "Form1.cs",
               "ToolTip": "E:\\First projects\\Desktop\\HashKit\\Form1.cs",
               "RelativeToolTip": "Form1.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "ViewState": "AQIAAAkAAAAAAAAAAAASwAkAAAAJAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-05-24T08:07:14.546Z",
-              "IsPinned": true,
+              "WhenOpened": "2024-05-27T15:59:58.811Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
             },
             {
               "$type": "Document",
@@ -47,8 +42,12 @@
               "ToolTip": "E:\\First projects\\Desktop\\HashKit\\Form1.cs [Design]",
               "RelativeToolTip": "Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-05-24T06:26:52.659Z",
+              "WhenOpened": "2024-05-26T16:52:12.882Z",
               "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
             }
           ]
         }

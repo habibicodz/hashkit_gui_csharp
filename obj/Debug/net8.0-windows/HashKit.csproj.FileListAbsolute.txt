@@ -14,3 +14,4 @@ E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\refint\HashKit.dll
 E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.pdb
 E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.genruntimeconfig.cache
 E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\ref\HashKit.dll
+E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.sourcelink.json

@@ -28,44 +28,99 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            statusStrip1 = new StatusStrip();
+            ListViewItem listViewItem1 = new ListViewItem("Sample Name");
+            ListViewItem listViewItem2 = new ListViewItem("another sample name");
+            ChooseFilesButton = new Button();
+            CalculateHashButton = new Button();
+            AlgoComoBox = new ComboBox();
+            ClearButton = new Button();
+            listView1 = new ListView();
+            FileNamesColumn = new ColumnHeader();
+            FileSizeColumn = new ColumnHeader();
             SuspendLayout();
             // 
-            // button1
+            // ChooseFilesButton
             // 
-            button1.Location = new Point(12, 12);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
+            ChooseFilesButton.Location = new Point(12, 12);
+            ChooseFilesButton.Name = "ChooseFilesButton";
+            ChooseFilesButton.Size = new Size(97, 27);
+            ChooseFilesButton.TabIndex = 0;
+            ChooseFilesButton.Text = "Choose Files";
+            ChooseFilesButton.UseVisualStyleBackColor = true;
+            ChooseFilesButton.Click += ChooseFilesButton_Click;
             // 
-            // statusStrip1
+            // CalculateHashButton
             // 
-            statusStrip1.Location = new Point(0, 363);
-            statusStrip1.Name = "statusStrip1";
-            statusStrip1.Size = new Size(467, 22);
-            statusStrip1.TabIndex = 1;
-            statusStrip1.Text = "statusStrip1";
+            CalculateHashButton.Location = new Point(115, 12);
+            CalculateHashButton.Name = "CalculateHashButton";
+            CalculateHashButton.Size = new Size(107, 27);
+            CalculateHashButton.TabIndex = 2;
+            CalculateHashButton.Text = "Calculate Hash";
+            CalculateHashButton.UseVisualStyleBackColor = true;
+            // 
+            // AlgoComoBox
+            // 
+            AlgoComoBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            AlgoComoBox.FlatStyle = FlatStyle.System;
+            AlgoComoBox.FormattingEnabled = true;
+            AlgoComoBox.Items.AddRange(new object[] { "CRC32", "MD5", "SHA1", "SHA256" });
+            AlgoComoBox.Location = new Point(313, 16);
+            AlgoComoBox.Name = "AlgoComoBox";
+            AlgoComoBox.Size = new Size(142, 23);
+            AlgoComoBox.Sorted = true;
+            AlgoComoBox.TabIndex = 3;
+            // 
+            // ClearButton
+            // 
+            ClearButton.Location = new Point(363, 311);
+            ClearButton.Name = "ClearButton";
+            ClearButton.Size = new Size(92, 31);
+            ClearButton.TabIndex = 4;
+            ClearButton.Text = "Clear";
+            ClearButton.UseVisualStyleBackColor = true;
+            // 
+            // listView1
+            // 
+            listView1.Columns.AddRange(new ColumnHeader[] { FileNamesColumn, FileSizeColumn });
+            listView1.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2 });
+            listView1.Location = new Point(12, 45);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(443, 260);
+            listView1.TabIndex = 5;
+            listView1.UseCompatibleStateImageBehavior = false;
+            // 
+            // FileNamesColumn
+            // 
+            FileNamesColumn.Text = "File Name";
+            // 
+            // FileSizeColumn
+            // 
+            FileSizeColumn.Text = "File Size";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(467, 385);
-            Controls.Add(statusStrip1);
-            Controls.Add(button1);
+            ClientSize = new Size(467, 354);
+            Controls.Add(listView1);
+            Controls.Add(ClearButton);
+            Controls.Add(AlgoComoBox);
+            Controls.Add(CalculateHashButton);
+            Controls.Add(ChooseFilesButton);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "Form1";
             Text = "Form1";
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private Button button1;
-        private StatusStrip statusStrip1;
+        private Button ChooseFilesButton;
+        private Button CalculateHashButton;
+        private ComboBox AlgoComoBox;
+        private Button ClearButton;
+        private ListView listView1;
+        public ColumnHeader FileNamesColumn;
+        public ColumnHeader FileSizeColumn;
     }
 }
