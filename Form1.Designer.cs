@@ -28,15 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            ListViewItem listViewItem1 = new ListViewItem("Sample Name");
-            ListViewItem listViewItem2 = new ListViewItem("another sample name");
             ChooseFilesButton = new Button();
             CalculateHashButton = new Button();
             AlgoComoBox = new ComboBox();
             ClearButton = new Button();
-            listView1 = new ListView();
+            FileListView = new ListView();
             FileNamesColumn = new ColumnHeader();
             FileSizeColumn = new ColumnHeader();
+            HashColumn = new ColumnHeader();
             SuspendLayout();
             // 
             // ChooseFilesButton
@@ -64,7 +63,7 @@
             AlgoComoBox.FlatStyle = FlatStyle.System;
             AlgoComoBox.FormattingEnabled = true;
             AlgoComoBox.Items.AddRange(new object[] { "CRC32", "MD5", "SHA1", "SHA256" });
-            AlgoComoBox.Location = new Point(313, 16);
+            AlgoComoBox.Location = new Point(560, 12);
             AlgoComoBox.Name = "AlgoComoBox";
             AlgoComoBox.Size = new Size(142, 23);
             AlgoComoBox.Sorted = true;
@@ -72,37 +71,45 @@
             // 
             // ClearButton
             // 
-            ClearButton.Location = new Point(363, 311);
+            ClearButton.Location = new Point(610, 311);
             ClearButton.Name = "ClearButton";
             ClearButton.Size = new Size(92, 31);
             ClearButton.TabIndex = 4;
             ClearButton.Text = "Clear";
             ClearButton.UseVisualStyleBackColor = true;
+            ClearButton.Click += ClearButton_Click;
             // 
-            // listView1
+            // FileListView
             // 
-            listView1.Columns.AddRange(new ColumnHeader[] { FileNamesColumn, FileSizeColumn });
-            listView1.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2 });
-            listView1.Location = new Point(12, 45);
-            listView1.Name = "listView1";
-            listView1.Size = new Size(443, 260);
-            listView1.TabIndex = 5;
-            listView1.UseCompatibleStateImageBehavior = false;
+            FileListView.Columns.AddRange(new ColumnHeader[] { FileNamesColumn, FileSizeColumn, HashColumn });
+            FileListView.Location = new Point(12, 45);
+            FileListView.Name = "FileListView";
+            FileListView.Size = new Size(690, 260);
+            FileListView.TabIndex = 5;
+            FileListView.UseCompatibleStateImageBehavior = false;
+            FileListView.View = View.Details;
             // 
             // FileNamesColumn
             // 
             FileNamesColumn.Text = "File Name";
+            FileNamesColumn.Width = 200;
             // 
             // FileSizeColumn
             // 
             FileSizeColumn.Text = "File Size";
+            FileSizeColumn.Width = 100;
+            // 
+            // HashColumn
+            // 
+            HashColumn.Text = "Hash";
+            HashColumn.Width = 200;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(467, 354);
-            Controls.Add(listView1);
+            ClientSize = new Size(714, 354);
+            Controls.Add(FileListView);
             Controls.Add(ClearButton);
             Controls.Add(AlgoComoBox);
             Controls.Add(CalculateHashButton);
@@ -119,8 +126,9 @@
         private Button CalculateHashButton;
         private ComboBox AlgoComoBox;
         private Button ClearButton;
-        private ListView listView1;
-        public ColumnHeader FileNamesColumn;
-        public ColumnHeader FileSizeColumn;
+        private ListView FileListView;
+        private ColumnHeader HashColumn;
+        private ColumnHeader FileNamesColumn;
+        private ColumnHeader FileSizeColumn;
     }
 }
