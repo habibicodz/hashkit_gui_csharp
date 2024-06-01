@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "E:\\First projects\\Desktop\\HashKit\\HashKit.csproj": {}
+    "E:\\projects\\Desktop\\HashKit\\HashKit.csproj": {}
   },
   "projects": {
-    "E:\\First projects\\Desktop\\HashKit\\HashKit.csproj": {
+    "E:\\projects\\Desktop\\HashKit\\HashKit.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\First projects\\Desktop\\HashKit\\HashKit.csproj",
+        "projectUniqueName": "E:\\projects\\Desktop\\HashKit\\HashKit.csproj",
         "projectName": "HashKit",
-        "projectPath": "E:\\First projects\\Desktop\\HashKit\\HashKit.csproj",
+        "projectPath": "E:\\projects\\Desktop\\HashKit\\HashKit.csproj",
         "packagesPath": "C:\\Users\\habibicodz\\.nuget\\packages\\",
-        "outputPath": "E:\\First projects\\Desktop\\HashKit\\obj\\",
+        "outputPath": "E:\\projects\\Desktop\\HashKit\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\habibicodz\\AppData\\Roaming\\NuGet\\NuGet.Config",

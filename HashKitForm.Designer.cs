@@ -1,6 +1,6 @@
 ﻿namespace HashKit
 {
-    partial class Form1
+    partial class HashKitForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -30,12 +30,15 @@
         {
             ChooseFilesButton = new Button();
             CalculateHashButton = new Button();
-            AlgoComoBox = new ComboBox();
+            AlgoComboBox = new ComboBox();
             ClearButton = new Button();
-            FileListView = new ListView();
+            FilesListView = new ListView();
             FileNamesColumn = new ColumnHeader();
             FileSizeColumn = new ColumnHeader();
             HashColumn = new ColumnHeader();
+            HashAlgorithm = new ColumnHeader();
+            TimeElapsed = new ColumnHeader();
+            AoutButton = new Button();
             SuspendLayout();
             // 
             // ChooseFilesButton
@@ -50,28 +53,33 @@
             // 
             // CalculateHashButton
             // 
-            CalculateHashButton.Location = new Point(115, 12);
+            CalculateHashButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            CalculateHashButton.Location = new Point(484, 12);
             CalculateHashButton.Name = "CalculateHashButton";
             CalculateHashButton.Size = new Size(107, 27);
             CalculateHashButton.TabIndex = 2;
             CalculateHashButton.Text = "Calculate Hash";
             CalculateHashButton.UseVisualStyleBackColor = true;
+            CalculateHashButton.Click += CalculateHashButton_Click;
             // 
-            // AlgoComoBox
+            // AlgoComboBox
             // 
-            AlgoComoBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            AlgoComoBox.FlatStyle = FlatStyle.System;
-            AlgoComoBox.FormattingEnabled = true;
-            AlgoComoBox.Items.AddRange(new object[] { "CRC32", "MD5", "SHA1", "SHA256" });
-            AlgoComoBox.Location = new Point(560, 12);
-            AlgoComoBox.Name = "AlgoComoBox";
-            AlgoComoBox.Size = new Size(142, 23);
-            AlgoComoBox.Sorted = true;
-            AlgoComoBox.TabIndex = 3;
+            AlgoComboBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            AlgoComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            AlgoComboBox.FlatStyle = FlatStyle.System;
+            AlgoComboBox.FormattingEnabled = true;
+            AlgoComboBox.Items.AddRange(new object[] { "CRC32", "MD5", "SHA1", "SHA256" });
+            AlgoComboBox.Location = new Point(597, 12);
+            AlgoComboBox.Name = "AlgoComboBox";
+            AlgoComboBox.Size = new Size(142, 23);
+            AlgoComboBox.Sorted = true;
+            AlgoComboBox.TabIndex = 3;
+            AlgoComboBox.SelectedIndexChanged += AlgoComboBox_SelectedIndexChanged;
             // 
             // ClearButton
             // 
-            ClearButton.Location = new Point(610, 311);
+            ClearButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            ClearButton.Location = new Point(12, 440);
             ClearButton.Name = "ClearButton";
             ClearButton.Size = new Size(92, 31);
             ClearButton.TabIndex = 4;
@@ -79,15 +87,16 @@
             ClearButton.UseVisualStyleBackColor = true;
             ClearButton.Click += ClearButton_Click;
             // 
-            // FileListView
+            // FilesListView
             // 
-            FileListView.Columns.AddRange(new ColumnHeader[] { FileNamesColumn, FileSizeColumn, HashColumn });
-            FileListView.Location = new Point(12, 45);
-            FileListView.Name = "FileListView";
-            FileListView.Size = new Size(690, 260);
-            FileListView.TabIndex = 5;
-            FileListView.UseCompatibleStateImageBehavior = false;
-            FileListView.View = View.Details;
+            FilesListView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            FilesListView.Columns.AddRange(new ColumnHeader[] { FileNamesColumn, FileSizeColumn, HashColumn, HashAlgorithm, TimeElapsed });
+            FilesListView.Location = new Point(12, 45);
+            FilesListView.Name = "FilesListView";
+            FilesListView.Size = new Size(727, 389);
+            FilesListView.TabIndex = 5;
+            FilesListView.UseCompatibleStateImageBehavior = false;
+            FilesListView.View = View.Details;
             // 
             // FileNamesColumn
             // 
@@ -104,19 +113,40 @@
             HashColumn.Text = "Hash";
             HashColumn.Width = 200;
             // 
-            // Form1
+            // HashAlgorithm
+            // 
+            HashAlgorithm.Text = "Algorithm";
+            HashAlgorithm.Width = 100;
+            // 
+            // TimeElapsed
+            // 
+            TimeElapsed.Text = "Time Elapsed (ms)";
+            TimeElapsed.Width = 120;
+            // 
+            // AoutButton
+            // 
+            AoutButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            AoutButton.Location = new Point(647, 440);
+            AoutButton.Name = "AoutButton";
+            AoutButton.Size = new Size(92, 31);
+            AoutButton.TabIndex = 6;
+            AoutButton.Text = "About";
+            AoutButton.UseVisualStyleBackColor = true;
+            AoutButton.Click += AoutButton_Click;
+            // 
+            // HashKitForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(714, 354);
-            Controls.Add(FileListView);
+            ClientSize = new Size(751, 483);
+            Controls.Add(AoutButton);
+            Controls.Add(FilesListView);
             Controls.Add(ClearButton);
-            Controls.Add(AlgoComoBox);
+            Controls.Add(AlgoComboBox);
             Controls.Add(CalculateHashButton);
             Controls.Add(ChooseFilesButton);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Name = "Form1";
-            Text = "Form1";
+            Name = "HashKitForm";
+            Text = "HashKit";
             ResumeLayout(false);
         }
 
@@ -124,11 +154,14 @@
 
         private Button ChooseFilesButton;
         private Button CalculateHashButton;
-        private ComboBox AlgoComoBox;
+        private ComboBox AlgoComboBox;
         private Button ClearButton;
-        private ListView FileListView;
+        private ListView FilesListView;
         private ColumnHeader HashColumn;
         private ColumnHeader FileNamesColumn;
         private ColumnHeader FileSizeColumn;
+        private Button AoutButton;
+        private ColumnHeader HashAlgorithm;
+        private ColumnHeader TimeElapsed;
     }
 }

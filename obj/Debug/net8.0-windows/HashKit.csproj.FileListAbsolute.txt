@@ -15,3 +15,20 @@ E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.pdb
 E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.genruntimeconfig.cache
 E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\ref\HashKit.dll
 E:\First projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.sourcelink.json
+E:\projects\Desktop\HashKit\bin\Debug\net8.0-windows\HashKit.exe
+E:\projects\Desktop\HashKit\bin\Debug\net8.0-windows\HashKit.deps.json
+E:\projects\Desktop\HashKit\bin\Debug\net8.0-windows\HashKit.runtimeconfig.json
+E:\projects\Desktop\HashKit\bin\Debug\net8.0-windows\HashKit.dll
+E:\projects\Desktop\HashKit\bin\Debug\net8.0-windows\HashKit.pdb
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.csproj.GenerateResource.cache
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.GeneratedMSBuildEditorConfig.editorconfig
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.AssemblyInfoInputs.cache
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.AssemblyInfo.cs
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.csproj.CoreCompileInputs.cache
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.sourcelink.json
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.dll
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\refint\HashKit.dll
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.pdb
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.genruntimeconfig.cache
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\ref\HashKit.dll
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.HashKitForm.resources
