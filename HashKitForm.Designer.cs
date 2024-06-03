@@ -38,14 +38,19 @@
             HashColumn = new ColumnHeader();
             HashAlgorithm = new ColumnHeader();
             TimeElapsed = new ColumnHeader();
-            AoutButton = new Button();
+            progressBar1 = new ProgressBar();
+            menuStrip1 = new MenuStrip();
+            fToolStripMenuItem = new ToolStripMenuItem();
+            startANewWindowToolStripMenuItem = new ToolStripMenuItem();
+            aboutToolStripMenuItem = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // ChooseFilesButton
             // 
-            ChooseFilesButton.Location = new Point(12, 12);
+            ChooseFilesButton.Location = new Point(12, 27);
             ChooseFilesButton.Name = "ChooseFilesButton";
-            ChooseFilesButton.Size = new Size(97, 27);
+            ChooseFilesButton.Size = new Size(128, 27);
             ChooseFilesButton.TabIndex = 0;
             ChooseFilesButton.Text = "Choose Files";
             ChooseFilesButton.UseVisualStyleBackColor = true;
@@ -54,7 +59,7 @@
             // CalculateHashButton
             // 
             CalculateHashButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            CalculateHashButton.Location = new Point(484, 12);
+            CalculateHashButton.Location = new Point(559, 27);
             CalculateHashButton.Name = "CalculateHashButton";
             CalculateHashButton.Size = new Size(107, 27);
             CalculateHashButton.TabIndex = 2;
@@ -69,7 +74,7 @@
             AlgoComboBox.FlatStyle = FlatStyle.System;
             AlgoComboBox.FormattingEnabled = true;
             AlgoComboBox.Items.AddRange(new object[] { "CRC32", "MD5", "SHA1", "SHA256" });
-            AlgoComboBox.Location = new Point(597, 12);
+            AlgoComboBox.Location = new Point(672, 27);
             AlgoComboBox.Name = "AlgoComboBox";
             AlgoComboBox.Size = new Size(142, 23);
             AlgoComboBox.Sorted = true;
@@ -79,7 +84,7 @@
             // ClearButton
             // 
             ClearButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            ClearButton.Location = new Point(12, 440);
+            ClearButton.Location = new Point(12, 352);
             ClearButton.Name = "ClearButton";
             ClearButton.Size = new Size(92, 31);
             ClearButton.TabIndex = 4;
@@ -91,12 +96,13 @@
             // 
             FilesListView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             FilesListView.Columns.AddRange(new ColumnHeader[] { FileNamesColumn, FileSizeColumn, HashColumn, HashAlgorithm, TimeElapsed });
-            FilesListView.Location = new Point(12, 45);
+            FilesListView.Location = new Point(12, 60);
             FilesListView.Name = "FilesListView";
-            FilesListView.Size = new Size(727, 389);
+            FilesListView.Size = new Size(802, 257);
             FilesListView.TabIndex = 5;
             FilesListView.UseCompatibleStateImageBehavior = false;
             FilesListView.View = View.Details;
+            FilesListView.SelectedIndexChanged += FilesListView_SelectedIndexChanged;
             // 
             // FileNamesColumn
             // 
@@ -123,31 +129,66 @@
             TimeElapsed.Text = "Time Elapsed (ms)";
             TimeElapsed.Width = 120;
             // 
-            // AoutButton
+            // progressBar1
             // 
-            AoutButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            AoutButton.Location = new Point(647, 440);
-            AoutButton.Name = "AoutButton";
-            AoutButton.Size = new Size(92, 31);
-            AoutButton.TabIndex = 6;
-            AoutButton.Text = "About";
-            AoutButton.UseVisualStyleBackColor = true;
-            AoutButton.Click += AoutButton_Click;
+            progressBar1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            progressBar1.Location = new Point(12, 323);
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(802, 23);
+            progressBar1.TabIndex = 7;
+            progressBar1.Click += progressBar1_Click;
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.BackColor = SystemColors.Window;
+            menuStrip1.GripStyle = ToolStripGripStyle.Visible;
+            menuStrip1.Items.AddRange(new ToolStripItem[] { fToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(826, 24);
+            menuStrip1.TabIndex = 8;
+            menuStrip1.Text = "Menu";
+            // 
+            // fToolStripMenuItem
+            // 
+            fToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { startANewWindowToolStripMenuItem, aboutToolStripMenuItem });
+            fToolStripMenuItem.Name = "fToolStripMenuItem";
+            fToolStripMenuItem.Size = new Size(37, 20);
+            fToolStripMenuItem.Text = "File";
+            // 
+            // startANewWindowToolStripMenuItem
+            // 
+            startANewWindowToolStripMenuItem.Name = "startANewWindowToolStripMenuItem";
+            startANewWindowToolStripMenuItem.Size = new Size(177, 22);
+            startANewWindowToolStripMenuItem.Text = "Start a new window";
+            startANewWindowToolStripMenuItem.Click += startANewWindowToolStripMenuItem_Click;
+            // 
+            // aboutToolStripMenuItem
+            // 
+            aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
+            aboutToolStripMenuItem.Size = new Size(177, 22);
+            aboutToolStripMenuItem.Text = "About";
+            aboutToolStripMenuItem.Click += aboutToolStripMenuItem_Click;
             // 
             // HashKitForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(751, 483);
-            Controls.Add(AoutButton);
+            ClientSize = new Size(826, 395);
+            Controls.Add(menuStrip1);
+            Controls.Add(progressBar1);
             Controls.Add(FilesListView);
             Controls.Add(ClearButton);
             Controls.Add(AlgoComboBox);
             Controls.Add(CalculateHashButton);
             Controls.Add(ChooseFilesButton);
+            MainMenuStrip = menuStrip1;
             Name = "HashKitForm";
             Text = "HashKit";
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -160,8 +201,12 @@
         private ColumnHeader HashColumn;
         private ColumnHeader FileNamesColumn;
         private ColumnHeader FileSizeColumn;
-        private Button AoutButton;
         private ColumnHeader HashAlgorithm;
         private ColumnHeader TimeElapsed;
+        private ProgressBar progressBar1;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem fToolStripMenuItem;
+        private ToolStripMenuItem startANewWindowToolStripMenuItem;
+        private ToolStripMenuItem aboutToolStripMenuItem;
     }
 }

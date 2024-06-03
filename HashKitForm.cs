@@ -1,7 +1,4 @@
 using HashKit.utils;
-using System.Runtime.CompilerServices;
-using System.Security.Policy;
-using System.Xml.Linq;
 
 namespace HashKit
 {
@@ -67,6 +64,8 @@ namespace HashKit
                 return;
             }
 
+            LinkedList<Thread> tasks = new();
+
             //Start calculating Hash
             foreach (ListViewItem item in FilesListView.Items)
             {
@@ -75,37 +74,43 @@ namespace HashKit
                     continue;
                 }
 
-                long start = DateTime.Now.Microsecond;
-                string hash;
-                switch (AlgoComboBox.SelectedItem?.ToString()?.ToLower())
+                Thread thread = new Thread(() =>
                 {
-                    case "md5":
-                        hash = HashUtil.CalculateMD5(item.Name);
-                        break;
-                    case "sha1":
-                        hash = HashUtil.CalculateSHA1(item.Name);
-                        break;
-                    case "sha256":
-                        hash = HashUtil.CalculateSHA256(item.Name);
-                        break;
-                    case "sha512":
-                        hash = HashUtil.CalculateSHA512(item.Name);
-                        break;
+                    long start = DateTime.Now.Microsecond;
+                    string? algorithm = AlgoComboBox.SelectedItem?.ToString()?.ToLower();
+                    string hash;
+                    switch (algorithm)
+                    {
+                        case "md5":
+                            hash = HashUtil.CalculateMD5(item.Name);
+                            break;
+                        case "sha1":
+                            hash = HashUtil.CalculateSHA1(item.Name);
+                            break;
+                        case "sha256":
+                            hash = HashUtil.CalculateSHA256(item.Name);
+                            break;
+                        case "sha512":
+                            hash = HashUtil.CalculateSHA512(item.Name);
+                            break;
 
-                    default:
-                        MessageBox.Show("Algorithm not supported", "Warning", MessageBoxButtons.OK);
-                        return;
-                }
+                        default:
+                            MessageBox.Show("Algorithm not supported", "Warning", MessageBoxButtons.OK);
+                            return;
+                    }
 
-                long timeTaken = DateTime.Now.Microsecond - start;
+                    long timeTaken = DateTime.Now.Microsecond - start;
 
-                ListViewItem.ListViewSubItem hashItem = new(item, hash)
-                {
-                    Name = "hash_item"
-                };
-                item.SubItems.Add(hashItem);
-                item.SubItems.Add(AlgoComboBox.SelectedItem as String);
-                item.SubItems.Add($"{timeTaken} ms");
+                    ListViewItem.ListViewSubItem hashItem = new(item, hash)
+                    {
+                        Name = "hash_item"
+                    };
+                    item.SubItems.Add(hashItem);
+                    item.SubItems.Add(algorithm!);
+                    item.SubItems.Add($"{timeTaken} ms");
+                });
+
+                thread.Start();
             }
         }
 
@@ -118,6 +123,31 @@ namespace HashKit
         private void AoutButton_Click(object sender, EventArgs e)
         {
             MessageBox.Show("This software is created by habibicodz", "About", MessageBoxButtons.OK);
+        }
+
+        private void FilesListView_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void aoutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void progressBar1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("This software is created by habibicodz", "About", MessageBoxButtons.OK);
+        }
+
+        private void startANewWindowToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new HashKitForm().Show();
         }
     }
 }

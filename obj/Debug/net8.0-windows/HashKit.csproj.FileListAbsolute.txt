@@ -32,3 +32,4 @@ E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.pdb
 E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.genruntimeconfig.cache
 E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\ref\HashKit.dll
 E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.HashKitForm.resources
+E:\projects\Desktop\HashKit\obj\Debug\net8.0-windows\HashKit.Properties.Resources.resources
