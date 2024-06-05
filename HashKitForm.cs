@@ -4,10 +4,13 @@ namespace HashKit
 {
     public partial class HashKitForm : Form
     {
+        private SynchronizationContext _context;
+
         public HashKitForm()
         {
             InitializeComponent();
             FilesListView.View = View.Details;
+            _context = SynchronizationContext.Current!;
         }
 
         private void ChooseFilesButton_Click(object sender, EventArgs e)
@@ -50,7 +53,7 @@ namespace HashKit
             FilesListView.Items.Clear();
         }
 
-        private void CalculateHashButton_Click(object sender, EventArgs e)
+        private async void CalculateHashButton_Click(object sender, EventArgs e)
         {
             if (FilesListView.Items.Count == 0)
             {
@@ -64,7 +67,6 @@ namespace HashKit
                 return;
             }
 
-            LinkedList<Thread> tasks = new();
 
             //Start calculating Hash
             foreach (ListViewItem item in FilesListView.Items)
@@ -74,43 +76,39 @@ namespace HashKit
                     continue;
                 }
 
-                Thread thread = new Thread(() =>
+                string? algorithm = AlgoComboBox.SelectedItem?.ToString()?.ToLower();
+                string hash;
+                
+                long start = DateTime.Now.Microsecond;
+                switch (algorithm)
                 {
-                    long start = DateTime.Now.Microsecond;
-                    string? algorithm = AlgoComboBox.SelectedItem?.ToString()?.ToLower();
-                    string hash;
-                    switch (algorithm)
-                    {
-                        case "md5":
-                            hash = HashUtil.CalculateMD5(item.Name);
-                            break;
-                        case "sha1":
-                            hash = HashUtil.CalculateSHA1(item.Name);
-                            break;
-                        case "sha256":
-                            hash = HashUtil.CalculateSHA256(item.Name);
-                            break;
-                        case "sha512":
-                            hash = HashUtil.CalculateSHA512(item.Name);
-                            break;
+                    case "md5":
+                        hash = await HashUtil.CalculateMD5(item.Name);
+                        break;
+                    case "sha1":
+                        hash = await HashUtil.CalculateSHA1(item.Name);
+                        break;
+                    case "sha256":
+                        hash = await HashUtil.CalculateSHA256(item.Name);
+                        break;
+                    case "sha512":
+                        hash = await HashUtil.CalculateSHA512(item.Name);
+                        break;
 
-                        default:
-                            MessageBox.Show("Algorithm not supported", "Warning", MessageBoxButtons.OK);
-                            return;
-                    }
+                    default:
+                        _context.Post(_=> MessageBox.Show("Algorithm not supported", "Warning", MessageBoxButtons.OK), null);
+                        return;
+                }
 
-                    long timeTaken = DateTime.Now.Microsecond - start;
+                long timeTaken = DateTime.Now.Microsecond - start;
 
-                    ListViewItem.ListViewSubItem hashItem = new(item, hash)
-                    {
-                        Name = "hash_item"
-                    };
-                    item.SubItems.Add(hashItem);
-                    item.SubItems.Add(algorithm!);
-                    item.SubItems.Add($"{timeTaken} ms");
-                });
-
-                thread.Start();
+                ListViewItem.ListViewSubItem hashItem = new(item, hash)
+                {
+                    Name = "hash_item"
+                };
+                item.SubItems.Add(hashItem);
+                item.SubItems.Add(algorithm!);
+                item.SubItems.Add($"{timeTaken} ms");
             }
         }
 

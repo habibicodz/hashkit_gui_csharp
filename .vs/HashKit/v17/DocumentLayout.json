@@ -3,15 +3,19 @@
   "WorkspaceRootPath": "E:\\projects\\Desktop\\HashKit\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|e:\\projects\\desktop\\hashkit\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|e:\\projects\\desktop\\hashkit\\hashkitform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|solutionrelative:hashkitform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|e:\\projects\\desktop\\hashkit\\hashkitform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|e:\\projects\\desktop\\hashkit\\utils\\hashutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|solutionrelative:utils\\hashutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|e:\\projects\\desktop\\hashkit\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|E:\\projects\\Desktop\\HashKit\\hashkitform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{33500E80-F5F3-4F48-8E0E-BEDC13110CA2}|HashKit.csproj|solutionrelative:hashkitform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
@@ -22,11 +26,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\projects\\Desktop\\HashKit\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -45,19 +49,32 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "HashUtil.cs",
+              "DocumentMoniker": "E:\\projects\\Desktop\\HashKit\\utils\\HashUtil.cs",
+              "RelativeDocumentMoniker": "utils\\HashUtil.cs",
+              "ToolTip": "E:\\projects\\Desktop\\HashKit\\utils\\HashUtil.cs",
+              "RelativeToolTip": "utils\\HashUtil.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-06-05T12:02:01.95Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "HashKitForm.cs",
               "DocumentMoniker": "E:\\projects\\Desktop\\HashKit\\HashKitForm.cs",
               "RelativeDocumentMoniker": "HashKitForm.cs",
               "ToolTip": "E:\\projects\\Desktop\\HashKit\\HashKitForm.cs",
               "RelativeToolTip": "HashKitForm.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAEAAAAAAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAADEAAABCAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-06-03T04:39:25.604Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "HashKitForm.cs [Design]",
               "DocumentMoniker": "E:\\projects\\Desktop\\HashKit\\HashKitForm.cs",
               "RelativeDocumentMoniker": "HashKitForm.cs",

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HashKit")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b097b5df51771c2a0b40c15e46e07c4f7dfe4524")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+be781301fe58f910f9d33ca58ab38f8163c4d933")]
 [assembly: System.Reflection.AssemblyProductAttribute("HashKit")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HashKit")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

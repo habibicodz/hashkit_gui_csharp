@@ -10,38 +10,63 @@ namespace HashKit.utils
 {
     internal class HashUtil
     {
-        public static string CalculateCRC32 (string filePath)
+        public static async Task<string> CalculateMD5 (string filePath)
         {
-            FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.ReadWrite);
-            return "";
+            var tcs = new TaskCompletionSource<string>();
+            new Thread(() =>
+            {
+                FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+                byte[] hashData = MD5.HashData(fileStream);
+                var result =  Convert.ToHexString(hashData).ToLower();
+
+                tcs.SetResult(result);
+            }).Start();
+
+            return await tcs.Task;
         }
 
-        public static string CalculateMD5 (string filePath)
+        public static async Task<string> CalculateSHA1(string filePath)
         {
-            FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
-            byte[] hashData = MD5.HashData(fileStream);
-            return Convert.ToHexString(hashData).ToLower();
+            var tcs = new TaskCompletionSource<string>();
+            new Thread(() =>
+            {
+                FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+                byte[] hashData = SHA1.HashData(fileStream);
+                var result = Convert.ToHexString(hashData).ToLower();
+                tcs.SetResult(result);
+            }).Start();
+
+            return await tcs.Task;
         }
 
-        public static string CalculateSHA1(string filePath)
+        public static async Task<string> CalculateSHA256(string filePath)
         {
-            FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
-            byte[] hashData = SHA1.HashData(fileStream);
-            return Convert.ToHexString(hashData).ToLower();
+            var tcs = new TaskCompletionSource<string>();
+            new Thread(() =>
+            {
+                FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+                byte[] hashData = SHA256.HashData(fileStream);
+                var result = Convert.ToHexString(hashData).ToLower();
+
+                tcs.SetResult(result);
+            }).Start();
+
+            return await tcs.Task;
         }
 
-        public static string CalculateSHA256 (string filePath)
+        public static async Task<string> CalculateSHA512(string filePath)
         {
-            FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
-            byte[] hashData = SHA256.HashData(fileStream);
-            return Convert.ToHexString(hashData).ToLower();
-        }
+            var tcs = new TaskCompletionSource<string>();
+            new Thread(() =>
+            {
+                FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+                byte[] hashData = SHA512.HashData(fileStream);
+                var result = Convert.ToHexString(hashData).ToLower();
 
-        public static string CalculateSHA512 (string filePath)
-        {
-            FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
-            byte[] hashData = SHA512.HashData(fileStream);
-            return Convert.ToHexString(hashData).ToLower();
+                tcs.SetResult(result);
+            }).Start();
+
+            return await tcs.Task;
         }
     }
 }
